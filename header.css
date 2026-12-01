@@ -231,6 +231,10 @@ nav .burger span,
     align-items: center;
     gap: 0.45rem;
     padding: 0.45rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
   }
 
   nav .home-menu-button > .home-menu-icon {
@@ -240,25 +244,7 @@ nav .burger span,
     height: 3px;
     border-radius: 2px;
     background: var(--blanc);
-  }
-
-  nav .home-menu-button > .home-menu-icon::before,
-  nav .home-menu-button > .home-menu-icon::after {
-    position: absolute;
-    left: 0;
-    width: 26px;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--blanc);
-    content: '';
-  }
-
-  nav .home-menu-button > .home-menu-icon::before {
-    top: -8px;
-  }
-
-  nav .home-menu-button > .home-menu-icon::after {
-    top: 8px;
+    box-shadow: 0 -8px 0 #fff, 0 8px 0 #fff;
   }
 
   nav .home-menu-button > .home-menu-label {
@@ -267,7 +253,7 @@ nav .burger span,
     height: auto;
     border-radius: 0;
     background: transparent !important;
-    color: var(--blanc);
+    color: #fff;
     font-family: 'Nunito', sans-serif;
     font-size: 0.75rem;
     font-weight: 800;
