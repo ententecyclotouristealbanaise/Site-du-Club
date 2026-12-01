@@ -122,8 +122,8 @@ async function loadMeteo(){
   const el = document.getElementById('meteoDays');
   if (!el) return;
   try {
-    const windyUrl = 'https://www.windy.com/fr/-?48.5554,-2.5384,9';
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=48.5554&longitude=-2.5384&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,windspeed_10m_max&timezone=Europe%2FParis&forecast_days=7';
+    const windyUrl = 'https://www.windy.com/fr/-?48.555803,-2.537366,9';
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=48.555803&longitude=-2.537366&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,windspeed_10m_max&timezone=Europe%2FParis&forecast_days=7';
     const r = await fetch(url);
     const d = await r.json();
     const { time, weathercode, temperature_2m_max, temperature_2m_min, precipitation_probability_max, windspeed_10m_max } = d.daily;
