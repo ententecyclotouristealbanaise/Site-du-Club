@@ -234,13 +234,31 @@ nav .burger span,
   }
 
   nav .home-menu-button > .home-menu-icon {
-    display: flex;
-    width: auto;
-    height: auto;
-    flex-direction: column;
-    gap: 5px;
-    border-radius: 0;
-    background: transparent;
+    position: relative;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--blanc);
+  }
+
+  nav .home-menu-button > .home-menu-icon::before,
+  nav .home-menu-button > .home-menu-icon::after {
+    position: absolute;
+    left: 0;
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--blanc);
+    content: '';
+  }
+
+  nav .home-menu-button > .home-menu-icon::before {
+    top: -8px;
+  }
+
+  nav .home-menu-button > .home-menu-icon::after {
+    top: 8px;
   }
 
   nav .home-menu-button > .home-menu-label {
