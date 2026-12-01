@@ -226,57 +226,6 @@ nav .burger span,
     display: flex;
   }
 
-  nav .home-menu-button {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.58rem 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: 999px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1));
-    box-shadow: 0 3px 12px rgba(88, 14, 49, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-  }
-
-  nav .home-menu-button:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.16));
-    box-shadow: 0 5px 16px rgba(88, 14, 49, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transform: translateY(-1px);
-  }
-
-  nav .home-menu-button:active {
-    transform: translateY(0);
-  }
-
-  nav .home-menu-button:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-  }
-
-  nav .home-menu-button > .home-menu-icon {
-    position: relative;
-    flex: 0 0 26px;
-    width: 26px;
-    height: 3px;
-    border-radius: 2px;
-    background: #fff;
-    box-shadow: 0 -8px 0 #fff, 0 8px 0 #fff;
-  }
-
-  nav .home-menu-button > .home-menu-label {
-    display: inline;
-    width: auto;
-    height: auto;
-    border-radius: 0;
-    background: transparent !important;
-    color: #fff;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1;
-  }
-
   nav .nav-brand {
     flex: 1 1 auto;
     overflow: hidden;
