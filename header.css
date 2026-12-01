@@ -226,6 +226,36 @@ nav .burger span,
     display: flex;
   }
 
+  nav .home-menu-button {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  nav .home-menu-button > .home-menu-icon {
+    display: flex;
+    width: auto;
+    height: auto;
+    flex-direction: column;
+    gap: 5px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  nav .home-menu-button > .home-menu-label {
+    display: inline;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    color: var(--blanc);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
   nav .nav-brand {
     flex: 1 1 auto;
     overflow: hidden;
