@@ -266,7 +266,7 @@ nav .burger span,
     width: auto;
     height: auto;
     border-radius: 0;
-    background: transparent;
+    background: transparent !important;
     color: var(--blanc);
     font-family: 'Nunito', sans-serif;
     font-size: 0.75rem;
