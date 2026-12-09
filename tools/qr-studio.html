@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Créateur de QR codes · ECTA Saint-Alban</title>
+  <meta name="description" content="Créez gratuitement un QR code pour partager un parcours, une adresse, un contact ou le Wi-Fi avec l’Entente Cyclotouriste Albanaise." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css">
+  <style>:root{color-scheme:light;--ink:#17243a;--muted:#758198;--line:#e7ebf2;--blue:#315cf5;--blue-deep:#2448d8;--soft:#f5f7fb;--card:#fff;--green:#148a68;--shadow:0 24px 70px rgba(28,48,88,.10);--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f7fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}.shell{max-width:1280px;margin:auto;padding:26px 34px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:62px}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#3b61fb,#2546d9);color:#fff;display:grid;place-items:center;font-size:23px;box-shadow:0 9px 22px #315cf533}.brand h1{font-size:17px;margin:0;letter-spacing:-.035em;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}.badge{display:flex;align-items:center;gap:8px;background:#fff;color:#526174;padding:9px 13px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700;box-shadow:0 3px 12px #17243a08}.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#20b17d;box-shadow:0 0 0 3px #20b17d1c}.hero{margin:0 0 30px}.eyebrow{display:flex;gap:9px;align-items:center;color:var(--blue);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin:0 0 13px}.eyebrow:before{content:"";height:1px;width:22px;background:currentColor}.hero h2{font-size:clamp(34px,4.2vw,53px);line-height:1.04;letter-spacing:-.065em;margin:0 0 14px;font-weight:780}.hero h2 em{font-style:normal;color:var(--blue)}.hero p{margin:0;color:var(--muted);max-width:625px;font-size:14px;line-height:1.75}.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(340px,.78fr);gap:22px;align-items:start;min-width:0}.card{min-width:0;background:var(--card)}.editor{padding:27px 28px}.preview{padding:27px;position:sticky;top:18px;text-align:center}.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}.panel-heading h3{margin:0;font-size:16px;letter-spacing:-.025em}.panel-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}.step{display:flex;align-items:center;gap:7px;color:#7a8497;font-size:10px;font-weight:750;white-space:nowrap}.step b{display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:#eef2ff;color:var(--blue);font-size:11px}.tabs{display:flex;gap:6px;overflow:auto;padding:5px;background:#f5f7fb;border:1px solid #edf0f5;border-radius:14px;margin-bottom:20px;scrollbar-width:thin}.tab{border:1px solid transparent;background:transparent;color:#667287;border-radius:10px;padding:9px 12px;white-space:nowrap;cursor:pointer;font-weight:700;font-size:11px;transition:.18s}.tab:hover{color:var(--blue);background:#fff}.tab.active{background:#fff;color:var(--blue);border-color:#e8ecf5;box-shadow:0 2px 6px #1c30500d}.form{display:none}.form.active{display:block;animation:appear .18s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{margin-bottom:14px}.field label{display:block;font-size:11px;font-weight:750;margin-bottom:7px;color:#445168}.field input,.field textarea,.field select{width:100%;border:1px solid #e3e8f0;background:#fbfcfe;border-radius:11px;padding:11px 12px;color:var(--ink);font:inherit;font-size:13px;outline:none;transition:border-color .16s,box-shadow .16s,background .16s}.field textarea{min-height:94px;resize:vertical}.field input:hover,.field textarea:hover,.field select:hover{border-color:#cdd5e3}.field input:focus,.field textarea:focus,.field select:focus{border-color:#94aafd;background:#fff;box-shadow:0 0 0 4px #315cf514}.field input[type=file]{padding:9px;background:#fff;font-size:11px}.field input[type=file]::file-selector-button{border:0;border-radius:7px;background:#eef2ff;color:#315cf5;font-weight:750;padding:7px 10px;margin-right:9px;cursor:pointer}.field small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.section-title{font-size:12px;font-weight:820;margin:25px 0 13px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}.section-title:after{content:"";height:1px;background:var(--line);flex:1}.custom{display:grid;grid-template-columns:1fr 1fr;gap:13px}.color{display:flex;gap:9px;align-items:center}.color input{height:38px;width:46px;padding:3px;border-radius:9px;cursor:pointer}.range{display:flex;align-items:center;gap:10px}.range input{accent-color:var(--blue);padding:0}.range output{font-size:11px;color:var(--muted);min-width:42px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid #edf0f5}.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer;font-size:11px;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn.primary{background:var(--blue);color:#fff;box-shadow:0 7px 16px #315cf52b}.btn.primary:hover{transform:translateY(-1px);background:var(--blue-deep);box-shadow:0 10px 20px #315cf538}.btn.secondary{background:#f0f3f8;color:#34445c}.btn.secondary:hover{background:#e8edf5}.btn.ghost{background:transparent;color:var(--blue);border:1px solid #dce4fb}.btn.ghost:hover{background:#f5f7ff}.qr-wrap{min-height:360px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#fff 0%,#f8f9fd 63%,#f2f5fb 100%);border-radius:19px;border:1px solid #edf0f5;padding:22px;position:relative;overflow:hidden}.qr-wrap:before,.qr-wrap:after{content:"";position:absolute;border:1px solid #e9edf5;border-radius:50%;width:255px;height:255px;pointer-events:none}.qr-wrap:after{width:305px;height:305px}.qr-box{position:relative;z-index:1;background:#fff;padding:15px;border-radius:17px;box-shadow:0 12px 30px rgba(27,48,89,.12);border:1px solid #edf0f5}#qrcode img,#qrcode canvas{display:block;max-width:100%;height:auto}.preview h3{margin:0;font-size:16px;letter-spacing:-.025em}.preview .sub{color:var(--muted);font-size:11px;margin:4px 0 19px;min-height:17px}.preview .hint{max-width:290px;margin:16px auto 0}.hint{color:var(--muted);font-size:11px;margin-top:12px;line-height:1.6}.toast{position:fixed;right:22px;bottom:22px;background:#17243a;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;box-shadow:0 12px 30px #17243a26}.toast.show{opacity:1;transform:none}.swatches{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;max-width:100%}.swatch{width:25px;height:25px;border:2px solid #fff;outline:1px solid #d9e0ea;border-radius:7px;cursor:pointer}.footer{text-align:center;color:#8a95a3;font-size:10px;margin-top:24px}.footer span{padding:0 6px;color:#c0c6d1}@media(max-width:900px){.shell{padding:24px 22px 40px}.top{margin-bottom:44px}.grid{grid-template-columns:minmax(0,1fr)}.preview{position:static;order:-1}.qr-wrap{min-height:310px;max-height:360px}.qr-wrap:before{width:225px;height:225px}.qr-wrap:after{width:275px;height:275px}.hero h2{font-size:42px}}@media(max-width:560px){.shell{padding:17px 13px 32px}.top{margin-bottom:36px}.brand{gap:10px}.logo{width:41px;height:41px;border-radius:13px}.badge{font-size:0;padding:10px}.badge:before{margin:0}.hero{margin-bottom:21px}.hero h2{font-size:36px}.hero p{font-size:13px}.editor,.preview{padding:18px;border-radius:20px}.panel-heading{margin-bottom:16px}.tabs{margin-right:-3px;gap:4px}.tab{padding:8px 10px}.row,.custom{grid-template-columns:1fr;gap:0}.actions .btn{flex:1 1 43%}.qr-wrap{min-height:285px}.preview .sub{margin-bottom:13px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}#map{height:320px;min-height:320px;width:100%;margin:12px 0 0;border-radius:15px;border:1px solid #e3e8f0;background:#edf2f8;isolation:isolate;overflow:hidden}#map[hidden]{display:none}.map-license{font-size:10px;color:var(--muted);margin:7px 0 10px}.map-license a{color:#586b91;text-decoration:underline;text-underline-offset:2px}.maplibregl-ctrl-attrib{font-size:9px!important}.maplibregl-ctrl-attrib a{color:#315cf5}.gradient-note{font-size:10px;color:var(--muted);margin:2px 0 10px}.logo-note{font-size:10px;color:#8a5a16;background:#fff8e9;border:1px solid #f5e3bf;padding:8px 10px;border-radius:9px;margin:3px 0 12px}.color output{font:11px monospace}#gradientOptions[hidden]{display:none!important}.design-picker{margin:0 0 20px}.design-picker>label{margin-bottom:9px}.choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;max-width:100%}.choice-tile{aspect-ratio:1/1;min-width:0;padding:7px;border:1px solid #e6ebf3;border-radius:9px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}.choice-tile:hover{border-color:#9bb2ff;transform:translateY(-1px)}.choice-tile[aria-pressed=true]{border:2px solid #315cf5;padding:6px;box-shadow:0 0 0 2px #315cf514}.choice-tile:focus-visible{outline:3px solid #315cf544;outline-offset:2px}.choice-tile svg{display:block;width:100%;height:100%;max-width:48px;max-height:48px}:root{--bs-primary:#315cf5;--bs-primary-rgb:49,92,245;--bs-link-color:#315cf5;--bs-link-hover-color:#2448d8;--bs-accordion-active-color:#2448d8;--bs-accordion-active-bg:#eef2ff}.btn-primary{--bs-btn-color:#fff;--bs-btn-bg:#315cf5;--bs-btn-border-color:#315cf5;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#2448d8;--bs-btn-hover-border-color:#2448d8;--bs-btn-focus-shadow-rgb:49,92,245;--bs-btn-active-color:#fff;--bs-btn-active-bg:#2448d8;--bs-btn-active-border-color:#2448d8}.design-accordion{margin:25px 0 0;border:1px solid #e0e6f0!important;border-radius:14px!important;overflow:hidden;background:#fff}.design-accordion>summary{list-style:none;cursor:pointer;gap:14px;padding:14px 16px;font-weight:650}.design-accordion>summary::-webkit-details-marker{display:none}.design-accordion>summary::marker{content:""}.design-heading{display:flex;flex-direction:column;gap:2px}.design-heading strong{font-size:13px;font-weight:750;color:#25344b}.design-heading small{font-size:10px;font-weight:450;color:#758198}.design-accordion .step{margin-left:auto}.design-accordion:not([open])>.accordion-body{display:none}.design-accordion .accordion-body{padding:16px}.design-accordion[open]>summary{box-shadow:inset 0 -1px 0 #e7ebf2;background:#f8faff}.design-accordion .design-picker{margin-bottom:18px}.design-accordion .design-picker:last-child{margin-bottom:0}.actions .btn{font-size:12px;border-radius:var(--bs-border-radius-lg)}.field input.form-control,.field textarea.form-control,.field select.form-select{border-radius:var(--bs-border-radius);padding:.625rem .75rem}.field select.form-select{padding-right:2.5rem}.field input[type=range].form-range{padding:0}.accordion-button:focus{box-shadow:0 0 0 .25rem rgba(49,92,245,.18)}@media(max-width:560px){.design-accordion .accordion-body{padding:13px}.design-accordion>summary{padding:12px}.design-heading small{max-width:180px}}
+</style>
+  <style>
+    .back-link{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1.15rem;color:#59667a;text-decoration:none;font-size:.875rem;font-weight:700;transition:color .18s ease}
+    .back-link:hover,.back-link:focus-visible{color:#e8357a}
+    .back-link:focus-visible{outline:3px solid #e8357a44;outline-offset:3px;border-radius:4px}
+    @media(max-width:560px){.shell{padding-top:14px}.top{margin-bottom:30px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <a class="back-link" href="../outils.html" aria-label="Retour à la boîte à outils du club"><span aria-hidden="true">←</span> Retour aux outils du club</a>
+    <header class="top"><div class="brand"><div class="logo" aria-hidden="true">▦</div><div><h1>QR Studio ECTA</h1><small>Outil du club · Saint-Alban</small></div></div><div class="badge">Vos données restent privées</div></header>
+    <section class="hero"><div class="eyebrow">Votre atelier QR</div><h2>Des QR codes<br><em>qui vous ressemblent.</em></h2><p>Créez un code unique en quelques secondes. Personnalisez son style, vérifiez le résultat en direct et téléchargez un fichier prêt à partager.</p></section>
+    <div class="grid">
+      <section class="card editor border-0 rounded-4 shadow-sm"><div class="panel-heading"><div><h3>Votre contenu</h3><p>Choisissez un format puis renseignez les informations.</p></div><div class="step"><b>1</b> Contenu</div></div>
+        <nav class="tabs" aria-label="Type de QR code">
+          <button class="tab active" data-type="text">Texte</button><button class="tab" data-type="url">Lien web</button><button class="tab" data-type="wifi">Wi‑Fi</button><button class="tab" data-type="contact">Contact</button><button class="tab" data-type="email">E-mail</button><button class="tab" data-type="sms">SMS</button><button class="tab" data-type="geo">Position</button>
+        </nav>
+        <div class="form active" id="form-text"><div class="field"><label for="text">Votre texte</label><textarea id="text" placeholder="Écrivez ici le texte à encoder…">Bienvenue chez nous !</textarea></div></div>
+        <div class="form" id="form-url"><div class="field"><label for="url">Adresse du site</label><input id="url" type="url" placeholder="https://exemple.fr" value="https://ententecyclotouristealbanaise.github.io/Site-du-Club/"></div></div>
+        <div class="form" id="form-wifi"><div class="row"><div class="field"><label for="ssid">Nom du réseau</label><input id="ssid" placeholder="Mon Wi‑Fi"></div><div class="field"><label for="pass">Mot de passe</label><input id="pass" type="text" placeholder="Mot de passe"></div></div><div class="field"><label for="security">Sécurité</label><select id="security"><option>WPA</option><option>WEP</option><option value="nopass">Aucune</option></select></div><label style="font-size:12px"><input type="checkbox" id="hidden"> Réseau masqué</label></div>
+        <div class="form" id="form-contact"><div class="row"><div class="field"><label for="fname">Prénom</label><input id="fname" placeholder="Jean"></div><div class="field"><label for="lname">Nom</label><input id="lname" placeholder="Dupont"></div></div><div class="row"><div class="field"><label for="phone">Téléphone</label><input id="phone" placeholder="06 00 00 00 00"></div><div class="field"><label for="cemail">E-mail</label><input id="cemail" type="email" placeholder="jean@exemple.fr"></div></div><div class="field"><label for="org">Organisation</label><input id="org" placeholder="Entreprise ou association"></div></div>
+        <div class="form" id="form-email"><div class="field"><label for="to">Destinataire</label><input id="to" type="email" placeholder="contact@exemple.fr"></div><div class="field"><label for="subject">Objet</label><input id="subject" placeholder="Votre objet"></div><div class="field"><label for="body">Message</label><textarea id="body" placeholder="Votre message…"></textarea></div></div>
+        <div class="form" id="form-sms"><div class="field"><label for="smsphone">Numéro</label><input id="smsphone" placeholder="06 00 00 00 00"></div><div class="field"><label for="smsbody">Message</label><textarea id="smsbody" placeholder="Votre SMS…"></textarea></div></div>
+        <div class="form" id="form-geo">
+          <p class="hint" id="mapHelp">Zoomez puis cliquez ou touchez la carte pour placer le repère. Vous pouvez aussi saisir les coordonnées.</p>
+          <div id="map" role="application" aria-label="Carte OpenStreetMap interactive" aria-describedby="mapHelp"></div><p class="map-license">Fond libre OpenFreeMap · données OpenStreetMap sous licence ODbL · <a href="https://openfreemap.org/" target="_blank" rel="noopener">À propos du fond de carte</a></p>
+          <p id="mapStatus" role="status" class="hint"></p>
+          <div class="row"><div class="field"><label for="lat">Latitude</label><input id="lat" type="number" step="any" min="-90" max="90" placeholder="48.6"></div>
+          <div class="field"><label for="lng">Longitude</label><input id="lng" type="number" step="any" min="-180" max="180" placeholder="-2.5"></div></div>
+        </div>
+        <details class="accordion-item design-accordion" id="designAccordion">
+          <summary class="accordion-button collapsed" id="designToggle" aria-controls="designPanel" aria-expanded="false">
+            <span class="design-heading"><strong>Personnalisez votre design</strong><small>Motifs, couleurs et logo</small></span>
+            <span class="step"><b>2</b> Style</span>
+          </summary>
+          <div class="accordion-body" id="designPanel">
+        <div class="field design-picker"><label>Motif des modules</label><div class="choice-grid" id="bodyChoices" role="group" aria-label="Motif des modules"></div></div>
+        <div class="field design-picker"><label>Forme de la monture des yeux</label><div class="choice-grid" id="frameChoices" role="group" aria-label="Forme de la monture des yeux"></div></div>
+        <div class="field design-picker"><label>Forme du globe oculaire</label><div class="choice-grid" id="ballChoices" role="group" aria-label="Forme du globe oculaire"></div></div>
+        <div class="row">
+          <div class="field"><label for="logoFile">Logo ou image au centre</label>
+            <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+            <small>PNG, JPEG ou WebP · 10 Mo maximum</small>
+          </div>
+          <div class="field"><label for="fillMode">Couleur du motif</label>
+            <select id="fillMode"><option value="solid">Couleur unie</option><option value="gradient">Dégradé personnalisé</option></select>
+          </div>
+        </div>
+        <div id="gradientOptions" class="row" hidden>
+          <div class="field"><label for="gradientEnd">Couleur de fin</label>
+            <div class="color"><input id="gradientEnd" type="color" value="#7c3aed"><output for="gradientEnd" id="gradientEndValue">#7C3AED</output></div>
+          </div>
+          <div class="field"><label for="gradientAngle">Orientation du dégradé</label>
+            <div class="range"><input id="gradientAngle" type="range" min="0" max="180" step="15" value="45"><output id="gradientAngleOut" for="gradientAngle">45°</output></div>
+          </div>
+        </div>
+        <p class="gradient-note">Des formes contrastées aident les lecteurs à reconnaître votre QR code.</p>
+        <div id="logoOptions" hidden>
+          <div class="field"><label for="logoSize">Taille de l’image</label>
+            <div class="range"><input id="logoSize" type="range" min="10" max="40" value="25"><output id="logoPercent" for="logoSize">25 %</output></div>
+          </div>
+          <p class="logo-note">Taille maximale : 40 % de la largeur. Testez le QR après export.</p><button type="button" class="btn btn-secondary btn-sm" id="removeLogo">Retirer le logo</button>
+        </div>
+        <p id="logoStatus" role="status" class="hint"></p>
+        <div class="custom">
+          <div class="field"><label for="dark">Couleur du QR code</label>
+            <div class="color"><input id="dark" type="color" value="#172b66"><output for="dark" id="darkValue"></output></div>
+            <div id="darkPalette" class="swatches" role="group" aria-label="Couleurs du motif"></div>
+          </div>
+          <div class="field"><label for="light">Couleur du fond</label>
+            <div class="color"><input id="light" type="color" value="#ffffff"><output for="light" id="lightValue"></output></div>
+            <div id="lightPalette" class="swatches" role="group" aria-label="Fonds"></div>
+          </div>
+        </div>
+        <div class="row"><div class="field"><label>Taille</label><div class="range"><input id="size" type="range" min="180" max="640" step="10" value="300"><output id="sizeOut">300 px</output></div></div><div class="field"><label>Niveau de correction</label><select id="level"><option value="L">Faible — L</option><option value="M" selected>Moyen — M</option><option value="Q">Bon — Q</option><option value="H">Élevé — H</option></select></div></div>
+          </div>
+        </details>
+        <div class="actions"><button class="btn btn-primary" id="downloadPng">Télécharger PNG</button><button class="btn btn-secondary" id="downloadSvg">Exporter SVG</button><button class="btn btn-outline-primary" id="copyData">Copier le contenu</button></div>
+      </section>
+      <aside class="card preview border-0 rounded-4 shadow-sm"><div class="panel-heading"><div style="text-align:left"><h3>Votre aperçu</h3><p>Mis à jour en temps réel</p></div><div class="step"><b>3</b> Export</div></div><p class="sub" id="previewLabel">Votre QR code est prêt à être téléchargé</p><div class="qr-wrap"><div class="qr-box" id="qrcode"></div></div><p class="hint">Testez toujours votre QR code avec l’appareil qui sera utilisé par vos visiteurs.</p></aside>
+    </div><div class="footer">QR Studio <span>·</span> Création locale et privée <span>·</span> Aucun compte requis</div>
+  </main><div class="toast" id="toast"></div>
+  <script>
+    let active='text'; const $=id=>document.getElementById(id); const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+    function val(id){return $(id)?.value||''} function enc(s){return String(s).replace(/([\\;,?:])/g,'\\$1')}
+    function payload(){switch(active){case'text':return val('text');case'url':return val('url');case'wifi':return `WIFI:T:${val('security')};S:${enc(val('ssid'))};P:${enc(val('pass'))};H:${$('hidden').checked};;`;case'contact':return `BEGIN:VCARD\nVERSION:3.0\nN:${val('lname')};${val('fname')}\nFN:${val('fname')} ${val('lname')}\nORG:${val('org')}\nTEL:${val('phone')}\nEMAIL:${val('cemail')}\nEND:VCARD`;case'email':return `mailto:${val('to')}?subject=${encodeURIComponent(val('subject'))}&body=${encodeURIComponent(val('body'))}`;case'sms':return `SMSTO:${val('smsphone')}:${val('smsbody')}`;case'geo':{const pair=coordinates();return pair?`geo:${pair[0]},${pair[1]}`:''}}}
+    const palettes = {
+      dark: ['172b66','2563eb','111827','0f9f6e','4338ca','6b21a8','831843','991b1b','9a3412','78350f','365314','115e59'],
+      light: ['ffffff','f4f7fb','fff7ed','eff6ff','e0f2fe','ecfeff','ecfdf5','f7fee7','fef9c3','ffe4e6','fae8ff','ede9fe']
+    };
+    for (const [id, colors] of Object.entries(palettes)) {
+      for (const hex of colors) {
+        const button = document.createElement('button');
+        const color = '#' + hex;
+        button.className = 'swatch';
+        button.style.backgroundColor = color;
+        button.dataset.hex = color;
+        button.title = (id === 'dark' ? 'Motif ' : 'Fond ') + color.toUpperCase();
+        button.setAttribute('aria-label', button.title);
+        button.onclick = () => { $(id).value = color; render(); };
+        $(id+'Palette').append(button);
+      }
+    }
+    function coordinates() {
+      const pair = [$('lat').valueAsNumber, $('lng').valueAsNumber];
+      return pair.every(Number.isFinite) && Math.abs(pair[0]) <= 90 && Math.abs(pair[1]) <= 180 ? pair : null;
+    }
+    let map, marker, currentSvg = '', logo = '', importVersion = 0, previousLevel = 'M', maplibregl, mapLoading = false;
+    $('logoFile').addEventListener('change', async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const version = ++importVersion;
+      event.target.value = '';
+      if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 10000000) {
+        $('logoStatus').textContent = 'Choisissez un PNG, JPEG ou WebP de 10 Mo maximum.';
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      $('logoStatus').textContent = 'Lecture de l’image…';
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        if (version !== importVersion) return;
+        const scale = Math.min(1, 512 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        if (!logo) previousLevel = val('level');
+        logo = canvas.toDataURL('image/png');
+        $('level').value = 'H';
+        $('level').disabled = true;
+        $('logoOptions').hidden = false;
+        $('logoStatus').textContent = file.name + ' · Correction élevée activée pour le logo.';
+        render();
+      } catch {
+        if (version === importVersion) $('logoStatus').textContent = 'Image illisible. Essayez un autre fichier.';
+      } finally { URL.revokeObjectURL(url); }
+    });
+    $('removeLogo').onclick = () => {
+      ++importVersion;
+      logo = '';
+      $('logoOptions').hidden = true;
+      $('logoStatus').textContent = '';
+      $('level').disabled = false;
+      $('level').value = previousLevel;
+      render();
+    };
+    const designOptions = {
+      body: [
+        ['square','Carré classique'],['rounded','Carré arrondi'],['circle','Points ronds'],['diamond','Losanges'],
+        ['mini','Micro-points'],['horizontal','Pilules horizontales'],['vertical','Pilules verticales'],['cross','Croix'],
+        ['flower','Fleurs'],['star','Étoiles'],['confetti','Points dispersés'],['soft','Carrés doux']
+      ],
+      frame: [
+        ['square','Carré classique'],['rounded','Arrondi'],['soft','Carré doux'],['circle','Cercle'],
+        ['octagon','Octogone'],['clipped','Coins coupés'],['dotted','Pointillé'],['squircle','Contour souple']
+      ],
+      ball: [
+        ['square','Carré classique'],['rounded','Arrondi'],['circle','Cercle'],['diamond','Losange'],
+        ['dots','Neuf points'],['clover','Trèfle'],['vertical','Pilule verticale'],['star','Étoile']
+      ]
+    };
+    const design = {body:'mini',frame:'square',ball:'square'};
+    function circlePath(cx,cy,r) { return `M${cx+r} ${cy}a${r} ${r} 0 1 0 ${-2*r} 0a${r} ${r} 0 1 0 ${2*r} 0z`; }
+    function modulePath(shape,x,y,u=1) {
+      const n=v=>Number(v.toFixed(3));
+      if (shape==='circle') return circlePath(n(x+u/2),n(y+u/2),n(u*.48));
+      if (shape==='diamond') return `M${n(x+u/2)} ${y}L${n(x+u)} ${n(y+u/2)} ${n(x+u/2)} ${n(y+u)} ${x} ${n(y+u/2)}Z`;
+      if (shape==='mini') { const a=u*.18,b=u*.64,r=u*.16; return `M${n(x+a+r)} ${n(y+a)}H${n(x+a+b-r)}q${n(r)} 0 ${n(r)} ${n(r)}V${n(y+a+b-r)}q0 ${n(r)} -${n(r)} ${n(r)}H${n(x+a+r)}q-${n(r)} 0 -${n(r)} -${n(r)}V${n(y+a+r)}q0 -${n(r)} ${n(r)} -${n(r)}Z`; }
+      if (shape==='horizontal' || shape==='vertical') {
+        const w=shape==='horizontal'?u*.9:u*.45,h=shape==='horizontal'?u*.45:u*.9,ox=(u-w)/2,oy=(u-h)/2,r=Math.min(w,h)/2;
+        return `M${n(x+ox+r)} ${n(y+oy)}H${n(x+ox+w-r)}a${n(r)} ${n(r)} 0 0 1 ${n(r)} ${n(r)}v${n(h-2*r)}a${n(r)} ${n(r)} 0 0 1 -${n(r)} ${n(r)}H${n(x+ox+r)}a${n(r)} ${n(r)} 0 0 1 -${n(r)} -${n(r)}v-${n(h-2*r)}a${n(r)} ${n(r)} 0 0 1 ${n(r)} -${n(r)}Z`;
+      }
+      if (shape==='cross') return `M${n(x+u*.4)} ${y}h${n(u*.2)}v${n(u*.35)}h${n(u*.35)}v${n(u*.2)}h-${n(u*.35)}v${n(u*.35)}h-${n(u*.2)}v-${n(u*.35)}h-${n(u*.35)}v-${n(u*.2)}h${n(u*.35)}Z`;
+      if (shape==='flower' || shape==='clover' || shape==='dots') {
+        const r=u*(shape==='dots'?.19:.29),centers=shape==='dots'?[[.25,.25],[.75,.25],[.25,.75],[.75,.75],[.5,.5]]:[[.32,.32],[.68,.32],[.32,.68],[.68,.68],[.5,.5]];
+        return centers.map(([cx,cy])=>circlePath(n(x+u*cx),n(y+u*cy),n(r))).join('');
+      }
+      if (shape==='star') return `M${n(x+u*.5)} ${n(y)}L${n(x+u*.62)} ${n(y+u*.36)} ${n(x+u)} ${n(y+u*.38)} ${n(x+u*.72)} ${n(y+u*.62)} ${n(x+u*.82)} ${n(y+u)} ${n(x+u*.5)} ${n(y+u*.76)} ${n(x+u*.18)} ${n(y+u)} ${n(x+u*.28)} ${n(y+u*.62)} ${x} ${n(y+u*.38)} ${n(x+u*.38)} ${n(y+u*.36)}Z`;
+      if (shape==='soft') return `M${n(x+u*.18)} ${y}H${n(x+u*.82)}Q${x+u} ${y} ${x+u} ${n(y+u*.18)}V${n(y+u*.82)}Q${x+u} ${y+u} ${n(x+u*.82)} ${y+u}H${n(x+u*.18)}Q${x} ${y+u} ${x} ${n(y+u*.82)}V${n(y+u*.18)}Q${x} ${y} ${n(x+u*.18)} ${y}Z`;
+      if (shape==='confetti') return circlePath(n(x+u*.28),n(y+u*.35),n(u*.16))+circlePath(n(x+u*.68),n(y+u*.62),n(u*.2));
+      const r=shape==='rounded'?u*.18:0;
+      return r ? `M${n(x+r)} ${y}H${n(x+u-r)}Q${x+u} ${y} ${x+u} ${n(y+r)}V${n(y+u-r)}Q${x+u} ${y+u} ${n(x+u-r)} ${y+u}H${n(x+r)}Q${x} ${y+u} ${x} ${n(y+u-r)}V${n(y+r)}Q${x} ${y} ${n(x+r)} ${y}Z` : `M${x} ${y}h${u}v${u}h-${u}z`;
+    }
+    function framePath(shape) {
+      if (shape==='circle') return circlePath(3.5,3.5,3.5)+circlePath(3.5,3.5,2.4);
+      if (shape==='octagon') return 'M1.5 0H5.5L7 1.5V5.5L5.5 7H1.5L0 5.5V1.5Z M1.4 1.4V5.6H5.6V1.4Z';
+      if (shape==='clipped') return 'M.8 0H6.2L7 .8V6.2L6.2 7H.8L0 6.2V.8Z M1 1V6H6V1Z';
+      if (shape==='dotted') { let d=''; for(let i=0;i<7;i++){d+=circlePath(i+.5,.5,.31)+circlePath(i+.5,6.5,.31);if(i>0&&i<6)d+=circlePath(.5,i+.5,.31)+circlePath(6.5,i+.5,.31)} return d; }
+      if (shape==='rounded') return 'M1 0H6Q7 0 7 1V6Q7 7 6 7H1Q0 7 0 6V1Q0 0 1 0Z M1 1V6H6V1Z';
+      if (shape==='soft') return 'M1.5 0H5.5Q7 0 7 1.5V5.5Q7 7 5.5 7H1.5Q0 7 0 5.5V1.5Q0 0 1.5 0Z M1 1.4Q1 1 1.4 1H5.6Q6 1 6 1.4V5.6Q6 6 5.6 6H1.4Q1 6 1 5.6Z';
+      if (shape==='squircle') return 'M1.25 0H5.75Q7 0 7 1.25V5.75Q7 7 5.75 7H1.25Q0 7 0 5.75V1.25Q0 0 1.25 0Z M1.15 1.15H5.85V5.85H1.15Z';
+      return 'M0 0H7V7H0Z M1 1V6H6V1Z';
+    }
+    function choiceIcon(group,value) {
+      if(group==='body') { const pts=[[0,0],[1,0],[3,0],[0,1],[2,1],[4,1],[1,2],[3,2],[0,3],[2,3],[4,3],[1,4],[3,4],[4,4]]; return `<svg viewBox="-1 -1 7 7" aria-hidden="true"><g fill="#17243a">${pts.map(([x,y])=>`<path d="${modulePath(value,x,y,.86)}"/>`).join('')}</g></svg>`; }
+      if(group==='frame') return `<svg viewBox="0 0 42 42" aria-hidden="true"><g fill="#17243a"><path transform="translate(7 7) scale(4)" fill-rule="evenodd" d="${framePath(value)}"/><path transform="translate(15 15) scale(4)" d="${modulePath('square',0,0,3)}"/></g></svg>`;
+      return `<svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="5" width="32" height="32" rx="4" fill="#e9edf4"/><path transform="translate(11 11) scale(7)" fill="#17243a" d="${modulePath(value,0,0,3)}"/></svg>`;
+    }
+    function renderDesignChoices() {
+      for (const [group,options] of Object.entries(designOptions)) {
+        const target=$(group==='body'?'bodyChoices':group==='frame'?'frameChoices':'ballChoices');
+        target.replaceChildren();
+        for(const [value,label] of options){
+          const button=document.createElement('button'); button.type='button'; button.className='choice-tile'; button.title=label; button.setAttribute('aria-label',label); button.setAttribute('aria-pressed',String(design[group]===value)); button.innerHTML=choiceIcon(group,value);
+          button.onclick=()=>{design[group]=value;renderDesignChoices();render()}; target.append(button);
+        }
+      }
+    }
+    function styledSvg(matrix, size) {
+      const count=matrix.getModuleCount(),extent=count+8,body=[],eyes=[];
+      const finderOrigins=[[0,0],[count-7,0],[0,count-7]];
+      const inFinder=(x,y)=>finderOrigins.some(([fx,fy])=>x>=fx&&x<fx+7&&y>=fy&&y<fy+7);
+      for(let y=0;y<count;y++) for(let x=0;x<count;x++){
+        if(!matrix.isDark(y,x)||inFinder(x,y)) continue;
+        const shape=(x===6||y===6)?'square':design.body;
+        body.push(modulePath(shape,x,y,1));
+      }
+      for(const [x,y] of finderOrigins){
+        const frame=framePath(design.frame);
+        eyes.push(`<g transform="translate(${x} ${y})"><path fill-rule="evenodd" d="${frame}"/><path d="${modulePath(design.ball,2,2,3)}"/></g>`);
+      }
+      const background=val('light');
+      const gradient=val('fillMode')==='gradient'?`<defs><linearGradient id="qrGradient" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(${val('gradientAngle')} .5 .5)"><stop offset="0%" stop-color="${val('dark')}"/><stop offset="100%" stop-color="${val('gradientEnd')}"/></linearGradient></defs>`:'';
+      const motifFill=val('fillMode')==='gradient'?'url(#qrGradient)':val('dark');
+      let overlay='';
+      if(logo){const width=count*Number(val('logoSize'))/100,origin=(count-width)/2;overlay=`<rect x="${origin-.4}" y="${origin-.4}" width="${width+.8}" height="${width+.8}" rx=".5" fill="${background}"/><image x="${origin}" y="${origin}" width="${width}" height="${width}" preserveAspectRatio="xMidYMid meet" href="${logo}" xlink:href="${logo}"/>`;}
+      return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${size}" height="${size}" viewBox="-4 -4 ${extent} ${extent}"><rect x="-4" y="-4" width="${extent}" height="${extent}" fill="${background}"/>${gradient}<g fill="${motifFill}"><path shape-rendering="crispEdges" d="${body.join('')}"/>${eyes.join('')}</g>${overlay}</svg>`;
+    }
+    function syncMarker(recenter) {
+      if (!map) return;
+      const pair = coordinates();
+      if (!pair) {
+        if (marker) marker.remove();
+        marker = null;
+        return;
+      }
+      if (!marker) marker = new maplibregl.Marker({color:'#315cf5'}).setLngLat([pair[1], pair[0]]).addTo(map);
+      else marker.setLngLat([pair[1], pair[0]]);
+      if (recenter) map.jumpTo({center:[pair[1], pair[0]], zoom:Math.max(map.getZoom(), 12)});
+    }
+    async function openMap() {
+      if (map) { map.resize(); return; }
+      if (mapLoading) return;
+      mapLoading = true;
+      $('map').hidden = false;
+      $('mapStatus').textContent = 'Chargement de la carte libre…';
+      try {
+        if (!maplibregl) maplibregl = await import('https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs');
+        if (active !== 'geo') return;
+        map = new maplibregl.Map({
+          container:'map',
+          style:'https://tiles.openfreemap.org/styles/liberty',
+          center:[2.4,46.6],
+          zoom:5,
+          attributionControl:false
+        });
+        map.addControl(new maplibregl.NavigationControl(), 'top-left');
+        map.addControl(new maplibregl.AttributionControl({compact:false, customAttribution:'© <a href="https://openfreemap.org/">OpenFreeMap</a>'}), 'bottom-right');
+        map.on('load', () => { $('mapStatus').textContent = ''; syncMarker(true); });
+        map.on('error', () => {
+          if (!map.loaded()) $('mapStatus').textContent = 'Le fond de carte ne répond pas. Vous pouvez toujours saisir les coordonnées.';
+        });
+        map.on('click', event => {
+          $('lat').value = event.lngLat.lat.toFixed(6);
+          $('lng').value = event.lngLat.lng.toFixed(6);
+          syncMarker(false);
+          render();
+        });
+        syncMarker(true);
+      } catch {
+        $('map').hidden = true;
+        $('mapStatus').textContent = 'Carte indisponible. Vous pouvez saisir les coordonnées ci-dessous.';
+      } finally { mapLoading = false; }
+    }
+    function render() {
+      for (const id of Object.keys(palettes)) {
+        $(id+'Value').textContent = val(id).toUpperCase();
+        for (const button of $(id+'Palette').children) button.setAttribute('aria-pressed', button.dataset.hex === val(id));
+      }
+      const q = $('qrcode'), size = +val('size');
+      q.replaceChildren();
+      currentSvg = '';
+      $('logoPercent').textContent = val('logoSize') + ' %';
+      $('gradientOptions').hidden = val('fillMode') !== 'gradient';
+      $('gradientEndValue').textContent = val('gradientEnd').toUpperCase();
+      $('gradientAngleOut').textContent = val('gradientAngle') + '°';
+      const missing = active === 'geo' && !coordinates();
+      for (const id of ['downloadPng','downloadSvg','copyData']) $(id).disabled = missing;
+      $('sizeOut').textContent = size + ' px';
+      if (missing) { $('previewLabel').textContent = 'Choisissez un point ou saisissez deux coordonnées valides.'; return; }
+      if (!window.QRCode) { $('previewLabel').textContent = 'Générateur indisponible. Vérifiez votre connexion.'; return; }
+      const data = payload();
+      try {
+        const qr = new QRCode(document.createElement('div'), {text:data || ' ',width:size,height:size,correctLevel:QRCode.CorrectLevel[val('level')]});
+        currentSvg = styledSvg(qr._oQRCode, size);
+      } catch {
+        $('previewLabel').textContent = 'Impossible d’encoder ce contenu. Essayez de le raccourcir.';
+        $('downloadSvg').disabled = $('downloadPng').disabled = true;
+        return;
+      }
+      const preview = new Image();
+      preview.alt = 'Aperçu du QR code personnalisé';
+      preview.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(currentSvg);
+      q.append(preview);
+      $('previewLabel').textContent = data.length + ' caractères encodés';
+    }
+    $('designAccordion').addEventListener('toggle',()=>{
+      const expanded=$('designAccordion').open;
+      $('designToggle').classList.toggle('collapsed',!expanded);
+      $('designToggle').setAttribute('aria-expanded',String(expanded));
+    });
+    document.querySelectorAll('.field input:not([type=color]):not([type=range]):not([type=checkbox]),.field textarea').forEach(el=>el.classList.add('form-control'));
+    document.querySelectorAll('.field select').forEach(el=>el.classList.add('form-select'));
+    document.querySelectorAll('.field label').forEach(el=>el.classList.add('form-label'));
+    document.querySelectorAll('.field input[type=range]').forEach(el=>el.classList.add('form-range'));
+    document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{active=b.dataset.type;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.form').forEach(x=>x.classList.toggle('active',x.id==='form-'+active));if(active==="geo") openMap();render()});
+    document.querySelectorAll('input:not([type=file]),textarea,select').forEach(x => x.addEventListener('input', () => {
+      if (x.id === 'lat' || x.id === 'lng') syncMarker(false);
+      render();
+    }));
+    for (const id of ['lat','lng']) $(id).addEventListener('change', () => syncMarker(true));
+    function download(url, extension) {
+      const link = document.createElement('a');
+      link.download = 'qr-studio.' + extension;
+      link.href = url;
+      link.click();
+    }
+    $('downloadPng').onclick = async () => {
+      const preview = $('qrcode').querySelector('img');
+      if (!currentSvg || !preview) return;
+      try {
+        await preview.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = preview.naturalWidth;
+        canvas.height = preview.naturalHeight;
+        canvas.getContext('2d').drawImage(preview, 0, 0);
+        download(canvas.toDataURL('image/png'), 'png');
+        toast('PNG téléchargé');
+      } catch { toast('Impossible d’exporter cette image.'); }
+    };
+    $('downloadSvg').onclick = () => {
+      if (!currentSvg) return;
+      const url = URL.createObjectURL(new Blob([currentSvg], {type:'image/svg+xml'}));
+      download(url, 'svg');
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('SVG exporté');
+    };
+    $('copyData').onclick=async()=>{await navigator.clipboard.writeText(payload());toast('Contenu copié')}; renderDesignChoices(); render();
+  </script>
+</body>
+</html>
